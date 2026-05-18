@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИИ-Ассистент -- Работа с текстами для E-Commerce</title>
+
+    <!-- Подключение шрифта Inter от Google Fonts.
+         Preconnect ускоряет загрузку, заранее устанавливая соединение
+         с серверами Google до того, как браузер начнёт скачивать шрифт. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Подключение файла стилей -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Корневой контейнер приложения.
+         Внутри него два основных блока: боковая панель и область контента. -->
+    <div class="app">
+
+        <!-- Боковая панель навигации.
+             Содержит логотип, кнопки переключения между разделами
+             и индикатор статуса системы внизу. -->
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Шапка боковой панели с логотипом -->
+            <div class="sidebar-header">
+                <div class="logo">
+                    <!-- Иконка логотипа в виде SVG-рисунка робота -->
+                    <div class="logo-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/>
+                            <path d="M16 14h.01"/>
+                            <path d="M8 14h.01"/>
+                            <path d="M12 18v2"/>
+                            <path d="M7 21h10"/>
+                            <rect x="4" y="10" width="16" height="10" rx="3"/>
+                        </svg>
+                    </div>
+                    <div class="logo-text">
+                        <h1>ИИ Ассистент</h1>
+                        <span>E-Commerce</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Навигационное меню.
+                 Каждая кнопка переключает активный раздел.
+                 Атрибут data-task хранит идентификатор раздела,
+                 а onclick вызывает функцию switchTask из app.js. -->
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Генерация текста</div>
+
+                <!-- Кнопка раздела "Описание товара" (активна по умолчанию) -->
+                <button type="button" class="nav-item active" data-task="description" onclick="switchTask('description')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                        <polyline points="10,9 9,9 8,9"/>
+                    </svg>
+                    <span>Описание товара</span>
+                </button>
+
+                <!-- Кнопка раздела "Ответ на отзыв" -->
+                <button type="button" class="nav-item" data-task="review" onclick="switchTask('review')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                    </svg>
+                    <span>Ответ на отзыв</span>
+                </button>
+
+                <!-- Кнопка раздела "Ответ на вопрос" -->
+                <button type="button" class="nav-item" data-task="question" onclick="switchTask('question')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <span>Ответ на вопрос</span>
+                </button>
+
+                <!-- Кнопка раздела "Ответ на жалобу" -->
+                <button type="button" class="nav-item" data-task="complaint" onclick="switchTask('complaint')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span>Ответ на жалобу</span>
+                </button>
+
+                <!-- Разделитель между группами навигации -->
+                <div class="nav-divider"></div>
+                <div class="nav-section-label">Управление</div>
+
+                <!-- Кнопка раздела "Массовая обработка Excel" -->
+                <button type="button" class="nav-item" data-task="bulk" onclick="switchTask('bulk')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                        <polyline points="14,2 14,8 20,8"/>
+                        <path d="M8 13h2"/><path d="M8 17h2"/>
+                        <path d="M14 13h2"/><path d="M14 17h2"/>
+                    </svg>
+                    <span>Excel (массово)</span>
+                </button>
+
+                <!-- Кнопка раздела "База знаний" -->
+                <button type="button" class="nav-item" data-task="knowledge" onclick="switchTask('knowledge')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        <line x1="12" y1="6" x2="12" y2="14"/>
+                        <line x1="8" y1="10" x2="16" y2="10"/>
+                    </svg>
+                    <span>База знаний</span>
+                </button>
+            </nav>
+
+            <!-- Подвал боковой панели с индикатором статуса.
+                 Зелёная точка пульсирует, показывая, что сервер работает. -->
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>Система активна</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Кнопка открытия мобильного меню.
+             Видна только на экранах уже 768 пикселей. -->
+        <button type="button" class="mobile-toggle" id="mobileToggle" onclick="toggleSidebar()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+
+        <!-- Основная область контента.
+             Содержит заголовок страницы и панели для каждого раздела. -->
+        <main class="main-content">
+
+            <!-- Шапка основной области.
+                 Заголовок и описание меняются при переключении разделов. -->
+            <header class="content-header">
+                <div class="header-info">
+                    <h2 id="pageTitle">Генерация описания товара</h2>
+                    <p id="pageDescription">Создайте продающее описание на основе характеристик товара и базы знаний бренда</p>
+                </div>
+            </header>
+
+            <!-- Тело контента: здесь расположены панели всех разделов.
+                 Только одна панель видна в каждый момент времени --
+                 та, у которой есть класс active. -->
+            <div class="content-body">
+
+                <!-- ============================================
+                     Панель раздела "Описание товара"
+                     ============================================ -->
+                <div class="task-panel active" id="panel-description">
+                    <div class="form-grid">
+                        <!-- Левая колонка: форма ввода данных -->
+                        <div class="form-section">
+                            <div class="input-group">
+                                <label for="desc-product-name">Название товара</label>
+                                <input type="text" id="desc-product-name" placeholder="Например: Платье в цветок Befree">
+                            </div>
+                            <div class="input-group">
+                                <label for="desc-product-category">Категория</label>
+                                <input type="text" id="desc-product-category" placeholder="Например: Одежда/ Платья">
+                            </div>
+                            <div class="input-group">
+                                <label for="desc-input">Информация о товаре</label>
+                                <textarea id="desc-input" rows="6" placeholder="Введите характеристики, особенности, материал, размеры и другую информацию о товаре..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label for="desc-context">Дополнительный контекст <span class="optional">(необязательно)</span></label>
+                                <textarea id="desc-context" rows="3" placeholder="Целевая аудитория, акции, сезон, площадка размещения..."></textarea>
+                            </div>
+                            <button type="button" class="btn-generate" onclick="generate('description')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg>
+                                Сгенерировать описание
+                            </button>
+                        </div>
+                        <!-- Правая колонка: результат генерации -->
+                        <div class="result-section" id="result-description">
+                            <div class="result-placeholder">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                                    <polyline points="14,2 14,8 20,8"/>
+                                </svg>
+                                <p>Здесь появится сгенерированное описание</p>
+                                <span>Заполните форму и нажмите кнопку для генерации</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     Панель раздела "Ответ на отзыв"
+                     ============================================ -->
+                <div class="task-panel" id="panel-review">
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <div class="input-group">
+                                <label for="review-input">Текст отзыва покупателя</label>
+                                <textarea id="review-input" rows="8" placeholder="Вставьте отзыв покупателя, на который нужно ответить..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label for="review-context">Дополнительный контекст <span class="optional">(необязательно)</span></label>
+                                <textarea id="review-context" rows="3" placeholder="Название товара, детали заказа, особые обстоятельства..."></textarea>
+                            </div>
+                            <button type="button" class="btn-generate" onclick="generate('review')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg>
+                                Сгенерировать ответ
+                            </button>
+                        </div>
+                        <div class="result-section" id="result-review">
+                            <div class="result-placeholder">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                                </svg>
+                                <p>Здесь появится ответ на отзыв</p>
+                                <span>Вставьте текст отзыва и нажмите кнопку</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     Панель раздела "Ответ на вопрос"
+                     ============================================ -->
+                <div class="task-panel" id="panel-question">
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <div class="input-group">
+                                <label for="question-input">Вопрос покупателя</label>
+                                <textarea id="question-input" rows="6" placeholder="Введите вопрос покупателя о товаре или услуге..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label for="question-product">Название товара <span class="optional">(необязательно)</span></label>
+                                <input type="text" id="question-product" placeholder="К какому товару относится вопрос">
+                            </div>
+                            <div class="input-group">
+                                <label for="question-context">Дополнительный контекст <span class="optional">(необязательно)</span></label>
+                                <textarea id="question-context" rows="3" placeholder="Дополнительные детали для точного ответа..."></textarea>
+                            </div>
+                            <button type="button" class="btn-generate" onclick="generate('question')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg>
+                                Сгенерировать ответ
+                            </button>
+                        </div>
+                        <div class="result-section" id="result-question">
+                            <div class="result-placeholder">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                                </svg>
+                                <p>Здесь появится ответ на вопрос</p>
+                                <span>Введите вопрос покупателя и нажмите кнопку</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     Панель раздела "Ответ на жалобу"
+                     ============================================ -->
+                <div class="task-panel" id="panel-complaint">
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <div class="input-group">
+                                <label for="complaint-input">Текст жалобы</label>
+                                <textarea id="complaint-input" rows="8" placeholder="Вставьте текст жалобы покупателя..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label for="complaint-context">Дополнительный контекст <span class="optional">(необязательно)</span></label>
+                                <textarea id="complaint-context" rows="3" placeholder="Номер заказа, история обращений, детали ситуации..."></textarea>
+                            </div>
+                            <button type="button" class="btn-generate" onclick="generate('complaint')">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg>
+                                Сгенерировать ответ
+                            </button>
+                        </div>
+                        <div class="result-section" id="result-complaint">
+                            <div class="result-placeholder">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                </svg>
+                                <p>Здесь появится ответ на жалобу</p>
+                                <span>Вставьте текст жалобы и нажмите кнопку</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     Панель раздела "Массовая обработка Excel"
+                     ============================================ -->
+                <div class="task-panel" id="panel-bulk">
+                    <div class="knowledge-grid">
+                        <!-- Левая колонка: инструкция и загрузка файла -->
+                        <div class="upload-section">
+                            <h3 style="margin-bottom: 16px;">Как это работает</h3>
+                            <div class="bulk-steps">
+                                <div class="bulk-step">
+                                    <div class="bulk-step-num">1</div>
+                                    <div>Скачайте шаблон Excel-файла с нужными столбцами</div>
+                                </div>
+                                <div class="bulk-step">
+                                    <div class="bulk-step-num">2</div>
+                                    <div>Заполните строки данными о товарах (по одному товару на строку)</div>
+                                </div>
+                                <div class="bulk-step">
+                                    <div class="bulk-step-num">3</div>
+                                    <div>Загрузите заполненный файл -- система обработает каждый товар</div>
+                                </div>
+                                <div class="bulk-step">
+                                    <div class="bulk-step-num">4</div>
+                                    <div>Получите файл с готовыми описаниями в последнем столбце</div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn-generate" onclick="downloadTemplate()" style="margin-top: 20px;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                Скачать шаблон Excel
+                            </button>
+                        </div>
+                        <!-- Правая колонка: загрузка заполненного файла -->
+                        <div class="files-section">
+                            <h3>Загрузка заполненного файла</h3>
+                            <div class="input-group" style="margin-top: 16px;">
+                                <label for="bulk-task-type">Тип задачи для обработки</label>
+                                <select id="bulk-task-type" style="width:100%; padding:12px 16px; background:var(--bg-primary); border:1px solid var(--border-color); border-radius:var(--radius-md); color:var(--text-primary); font-size:14px; font-family:inherit;">
+                                    <option value="description">Генерация описаний товаров</option>
+                                    <option value="review">Ответы на отзывы</option>
+                                    <option value="question">Ответы на вопросы</option>
+                                    <option value="complaint">Ответы на жалобы</option>
+                                </select>
+                            </div>
+                            <div class="upload-area" id="bulkUploadArea" style="margin-top: 16px;">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17,8 12,3 7,8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                <p>Перетащите заполненный .xlsx файл сюда</p>
+                                <span>или нажмите для выбора файла</span>
+                                <input type="file" id="bulkFileInput" accept=".xlsx" hidden>
+                            </div>
+                            <div id="bulkStatus" class="upload-status"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================
+                     Панель раздела "База знаний"
+                     ============================================ -->
+                <div class="task-panel" id="panel-knowledge">
+                    <div class="knowledge-grid">
+                        <!-- Левая колонка: область загрузки файлов.
+                             Поддерживает перетаскивание и клик для выбора файла. -->
+                        <div class="upload-section">
+                            <div class="upload-area" id="uploadArea">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17,8 12,3 7,8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                <p>Перетащите .txt файл сюда</p>
+                                <span>или нажмите для выбора файла</span>
+                                <input type="file" id="fileInput" accept=".txt" hidden>
+                            </div>
+                            <div id="uploadStatus" class="upload-status"></div>
+                        </div>
+                        <!-- Правая колонка: список загруженных документов -->
+                        <div class="files-section">
+                            <h3>Загруженные документы</h3>
+                            <div id="filesList" class="files-list">
+                                <div class="files-loading">Загрузка списка...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Всплывающее уведомление (тост).
+         Появляется в правом нижнем углу при успехе или ошибке. -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Подключение скрипта с логикой интерфейса -->
+    <script src="js/app.js"></script>
+</body>
+</html>
